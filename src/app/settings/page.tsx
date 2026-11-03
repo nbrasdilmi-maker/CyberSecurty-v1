@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/Toast";
 import WebAuthnTab from "@/components/settings/WebAuthnTab";
 import TelegramTab from "@/components/settings/TelegramTab";
 import InstallAppTab from "@/components/settings/InstallAppTab";
+import BotRevealTab from "@/components/settings/BotRevealTab";
 import { csrfFetch } from "@/lib/csrfClient";
 
 interface ProfileData {
@@ -35,11 +36,16 @@ const tabs = [
   "تثبيت التطبيق",
 ];
 
+const adminTabs = ["إعدادات البوت"];
+
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState(0);
   const { showToast } = useToast();
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const isAdmin = profile?.role === "ADMIN";
+  const visibleTabs = isAdmin ? [...tabs, ...adminTabs] : tabs;
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -238,7 +244,7 @@ export default function SettingsPage() {
               flexWrap: "wrap",
             }}
           >
-            {tabs.map((tab, i) => (
+            {visibleTabs.map((tab, i) => (
               <motion.button
                 key={i}
                 whileHover={{ scale: 1.02 }}
@@ -713,6 +719,9 @@ export default function SettingsPage() {
           )}
           {activeTab === 6 && (
             <InstallAppTab />
+          )}
+          {isAdmin && activeTab === visibleTabs.length - 1 && (
+            <BotRevealTab onUpdate={() => fetchProfile()} />
           )}
         </main>
     </div>

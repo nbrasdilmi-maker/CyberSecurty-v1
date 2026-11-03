@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { jwtVerify } from "jose";
 import redis from "@/lib/redis";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { revokeAllSessions } from "@/lib/auth";
-import { withErrorHandler } from "@/lib/errors";
+import { withErrorHandler, UnauthorizedError } from "@/lib/errors";
 import { z } from "zod";
 import { logger } from "@/lib/logger";
+
+const ACCESS_SECRET = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET!);
 
 const schema = z.object({
   userId: z.string().min(1),
@@ -13,6 +17,13 @@ const schema = z.object({
 });
 
 export const POST = withErrorHandler(async function POST(request: NextRequest) {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
+  if (!accessToken) throw new UnauthorizedError();
+
+  const { payload } = await jwtVerify(accessToken, ACCESS_SECRET);
+  if (payload.role !== "ADMIN") throw new UnauthorizedError();
+
   const body = await request.json();
   const validation = schema.safeParse(body);
   if (!validation.success) {

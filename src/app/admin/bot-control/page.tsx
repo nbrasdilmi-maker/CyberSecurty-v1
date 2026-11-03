@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { useToast } from "@/components/ui/Toast";
 import { useAuthStore } from "@/store/authStore";
 import { csrfFetch } from "@/lib/csrfClient";
+import HiddenIdentity from "@/components/admin/HiddenIdentity";
 
 interface BindingStat {
   totalBindings: number;
@@ -51,6 +52,7 @@ export default function BotControlPage() {
   const [stats, setStats] = useState<BindingStat | null>(null);
   const [recentBindings, setRecentBindings] = useState<RecentBinding[]>([]);
   const [loading, setLoading] = useState(true);
+  const [identityHidden, setIdentityHidden] = useState(false);
 
   const [lookupIdentifier, setLookupIdentifier] = useState("");
   const [lookupResult, setLookupResult] = useState<LookupUser | null>(null);
@@ -73,10 +75,23 @@ export default function BotControlPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
+    loadRevealSettings();
     loadStats();
     loadAssistanceRequests();
     loadCompletedRequests();
   }, []);
+
+  async function loadRevealSettings() {
+    try {
+      const res = await fetch("/api/admin/bot-control/reveal-settings");
+      const json = await res.json();
+      if (json.success) {
+        setIdentityHidden(Boolean(json.enabled));
+      }
+    } catch {
+      setIdentityHidden(false);
+    }
+  }
 
   async function loadStats() {
     try {
@@ -464,9 +479,9 @@ export default function BotControlPage() {
                       <tbody>
                         {recentBindings.map((b) => (
                           <tr key={b.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                            <td className="py-2 px-3 text-[#e6edf3]">{b.user.name}</td>
+                            <td className="py-2 px-3 text-[#e6edf3]"><HiddenIdentity value={b.user.name} enabled={identityHidden} /></td>
                             <td className="py-2 px-3 text-[#8b949e]">{b.user.level ? { LEVEL_1: "الأول", LEVEL_2: "الثاني", LEVEL_3: "الثالث", LEVEL_4: "الرابع" }[b.user.level as string] || b.user.level : "—"}</td>
-                            <td className="py-2 px-3 text-[#8b949e]">{b.telegramUsername ? `@${b.telegramUsername}` : "—"}</td>
+                            <td className="py-2 px-3 text-[#8b949e]"><HiddenIdentity value={b.telegramUsername ? `@${b.telegramUsername}` : ""} enabled={identityHidden} fallback="—" /></td>
                             <td className="py-2 px-3"><span className={`${b.status === "ACTIVE" ? "text-[#2ea043]" : "text-[#f85149]"}`}>{b.status === "ACTIVE" ? "نشط" : "ملغي"}</span></td>
                             <td className="py-2 px-3 text-[#8b949e]">{new Date(b.verifiedAt).toLocaleDateString("ar-SA")}</td>
                             <td className="py-2 px-3 text-center">
@@ -512,7 +527,7 @@ export default function BotControlPage() {
                       <tbody>
                         {assistanceRequests.map((r: any) => (
                           <tr key={r.userId} className="border-b border-white/5 hover:bg-white/[0.02]">
-                            <td className="py-2 px-3 text-[#e6edf3]">{r.userName}</td>
+                            <td className="py-2 px-3 text-[#e6edf3]"><HiddenIdentity value={r.userName} enabled={identityHidden} /></td>
                             <td className="py-2 px-3 text-[#8b949e]">{r.level ? { LEVEL_1: "الأول", LEVEL_2: "الثاني", LEVEL_3: "الثالث", LEVEL_4: "الرابع" }[r.level as string] || r.level : "—"}</td>
                             <td className="py-2 px-3 text-[#8b949e] direction-ltr text-left">{r.ip || "—"}</td>
                             <td className="py-2 px-3 text-[#8b949e]">{new Date(r.requestedAt).toLocaleDateString("ar-SA")}</td>
@@ -548,7 +563,7 @@ export default function BotControlPage() {
                       <tbody>
                         {completedRequests.map((r: any) => (
                           <tr key={r.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                            <td className="py-2 px-3 text-[#e6edf3]">{r.userName}</td>
+                            <td className="py-2 px-3 text-[#e6edf3]"><HiddenIdentity value={r.userName} enabled={identityHidden} /></td>
                             <td className="py-2 px-3 text-[#8b949e]">{r.level ? { LEVEL_1: "الأول", LEVEL_2: "الثاني", LEVEL_3: "الثالث", LEVEL_4: "الرابع" }[r.level as string] || r.level : "—"}</td>
                             <td className="py-2 px-3 text-[#8b949e]">{new Date(r.resolvedAt).toLocaleDateString("ar-SA")}</td>
                             <td className="py-2 px-3 text-center">
@@ -607,12 +622,18 @@ export default function BotControlPage() {
                   {lookupResult && (
                     <div className="bg-[#0d152e] rounded-xl p-4 border border-[#00e5ff]/10">
                       <div className="space-y-2 text-sm mb-4">
-                        <div className="flex justify-between"><span className="text-[#8b949e]">الاسم</span><span className="text-[#e6edf3]">{lookupResult.name}</span></div>
-                        <div className="flex justify-between"><span className="text-[#8b949e]">اسم المستخدم</span><span className="text-[#e6edf3] direction-ltr text-left">{lookupResult.username || "—"}</span></div>
-                        <div className="flex justify-between"><span className="text-[#8b949e]">البريد</span><span className="text-[#e6edf3]">{lookupResult.email}</span></div>
+                        <div className="flex justify-between"><span className="text-[#8b949e]">الاسم</span><span className="text-[#e6edf3]"><HiddenIdentity value={lookupResult.name} enabled={identityHidden} /></span></div>
+                        <div className="flex justify-between"><span className="text-[#8b949e]">اسم المستخدم</span><span className="text-[#e6edf3] direction-ltr text-left"><HiddenIdentity value={lookupResult.username || ""} enabled={identityHidden} /></span></div>
+                        <div className="flex justify-between"><span className="text-[#8b949e]">البريد</span><span className="text-[#e6edf3]"><HiddenIdentity value={lookupResult.email} enabled={identityHidden} /></span></div>
                         <div className="flex justify-between"><span className="text-[#8b949e]">الدور</span><span className="text-[#e6edf3]">{lookupResult.role}</span></div>
                         <div className="flex justify-between"><span className="text-[#8b949e]">الحالة</span><span className={`${lookupResult.isActivated ? "text-[#2ea043]" : "text-[#ffca28]"}`}>{lookupResult.isActivated ? "مفعل" : "غير مفعل"}</span></div>
-                        <div className="flex justify-between"><span className="text-[#8b949e]">Telegram</span><span className={lookupResult.telegramBinding?.status === "ACTIVE" ? "text-[#2ea043]" : "text-[#8b949e]"}>{lookupResult.telegramBinding?.status === "ACTIVE" ? `مرتبط ✅ (${lookupResult.telegramBinding.telegramUsername || ""})` : "غير مرتبط"}</span></div>
+                        <div className="flex justify-between"><span className="text-[#8b949e]">Telegram</span><span className={lookupResult.telegramBinding?.status === "ACTIVE" ? "text-[#2ea043]" : "text-[#8b949e]"}>
+                          {lookupResult.telegramBinding?.status === "ACTIVE" ? (
+                            <>مرتبط (<HiddenIdentity value={lookupResult.telegramBinding.telegramUsername || ""} enabled={identityHidden} />)</>
+                          ) : (
+                            "غير مرتبط"
+                          )}
+                        </span></div>
                         <div className="flex justify-between"><span className="text-[#8b949e]">عدد مرات تغيير الباسورد</span><span className="text-[#e6edf3]">{lookupResult.resetCount}</span></div>
                       </div>
                       <div className="flex gap-2">

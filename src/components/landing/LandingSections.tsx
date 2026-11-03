@@ -3,6 +3,19 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import {
+  Lock,
+  Key,
+  Bot,
+  BookOpen,
+  Upload,
+  BarChart3,
+  Shield,
+  MessageCircle,
+  Clipboard,
+  Rocket,
+  Zap,
+} from "lucide-react";
 
 // ===================== CONSTANTS =====================
 const COLORS = {
@@ -54,47 +67,47 @@ const ROLES = [
 
 const FEATURES = [
   {
-    icon: "🔐",
+    icon: <Lock size={28} color="#00e5ff" />,
     title: "تفعيل الحساب",
     desc: "احصل على كود التفعيل من الإدارة وأكمل بياناتك في 3 خطوات فقط",
   },
   {
-    icon: "🔑",
+    icon: <Key size={28} color="#bf5af2" />,
     title: "استعادة كلمة المرور",
     desc: "نسيت كلمة المرور؟ استعدها بسهولة عبر البريد الإلكتروني أو بوت Telegram",
   },
   {
-    icon: "🤖",
+    icon: <Bot size={28} color="#00e5ff" />,
     title: "ربط Telegram",
     desc: "اربط حسابك مع البوت لاستعادة كلمة المرور بضغطة زر بدون إيميل",
   },
   {
-    icon: "📚",
+    icon: <BookOpen size={28} color="#2ea043" />,
     title: "المكتبة العلمية",
     desc: "محتوى تعليمي منظم: ملازم، محاضرات، فيديوهات يوتيوب حسب مستواك",
   },
   {
-    icon: "📤",
+    icon: <Upload size={28} color="#f85149" />,
     title: "رفع التكاليف",
     desc: "ارفع ملف تكليفك للمادة الدراسية مباشرة واستلم التقييم مع الملاحظات",
   },
   {
-    icon: "📊",
+    icon: <BarChart3 size={28} color="#00e5ff" />,
     title: "تقييم الدرجات",
     desc: "المعلمون يقيمون التكاليف ويصدرون الدرجات بشكل آلي ومنظم",
   },
   {
-    icon: "🛡️",
+    icon: <Shield size={28} color="#2ea043" />,
     title: "أمان متطور",
     desc: "تشفير Argon2id مع حماية CSRF و XSS و 2FA ومكافحة الاختراق",
   },
   {
-    icon: "💬",
+    icon: <MessageCircle size={28} color="#bf5af2" />,
     title: "مراسلات فورية",
     desc: "تواصل مباشر بين الطلاب والمعلمين والإدارة داخل بيئة آمنة",
   },
   {
-    icon: "📋",
+    icon: <Clipboard size={28} color="#00e5ff" />,
     title: "سجل متكامل",
     desc: "سجل تدقيق كامل لكل عملية في النظام للشفافية والمتابعة",
   },
@@ -337,7 +350,7 @@ export function HeroSection() {
             }
             onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
           >
-            🚀 تسجيل الدخول
+            <Rocket size={17} color="#010204" /> تسجيل الدخول
           </button>
 
           <button
@@ -854,17 +867,17 @@ export function ProcessSection() {
           }}
         >
           <ProcessGroup
-            title="🔐 تفعيل الحساب"
+            title="تفعيل الحساب"
             subtitle="4 خطوات لتفعيل حسابك"
             steps={ACTIVATION_STEPS}
           />
           <ProcessGroup
-            title="🤖 ربط Telegram"
+            title="ربط Telegram"
             subtitle="اربط حسابك لاستعادة كلمة المرور بسهولة"
             steps={BOT_STEPS}
           />
           <ProcessGroup
-            title="🔑 استعادة كلمة المرور"
+            title="استعادة كلمة المرور"
             subtitle="3 خطوات لاستعادة كلمة المرور"
             steps={RESET_STEPS}
           />
@@ -934,7 +947,7 @@ export function TeamSection() {
               filter: "drop-shadow(0 0 8px rgba(0,229,255,0.5))",
             }}
           >
-            ⚡
+            <Zap size={24} color="#00e5ff" />
           </span>
           <span
             style={{
@@ -1155,7 +1168,7 @@ export function CTASection() {
             }
             onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
           >
-            🚀 ابدأ الآن
+            <Rocket size={17} color="#010204" /> ابدأ الآن
           </button>
         </div>
       </div>

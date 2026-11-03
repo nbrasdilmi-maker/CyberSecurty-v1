@@ -118,4 +118,12 @@ export const activateRateLimiter = new Ratelimit({
   prefix: "ratelimit:activate",
 });
 
+// 5 محاولات إدخال باسورد إظهار يوزرات البوت لكل أدمن كل 15 دقيقة — منع التخمين
+export const revealVerifyRateLimiter = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(5, "15 m"),
+  analytics: true,
+  prefix: "ratelimit:bot-reveal",
+});
+
 export default loginRateLimiter;

@@ -214,6 +214,11 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL("/login", APP_URL));
     }
 
+    // صفحة التحكم بالبوت — حصرية للأدمن فقط مهما كانت الرتبة
+    if (pathname.startsWith("/admin/bot-control") && userRole !== "ADMIN") {
+      return NextResponse.redirect(new URL("/login", APP_URL));
+    }
+
     if (
       managementPaths.some((p) => pathname.startsWith(p)) &&
       userRole !== "MANAGEMENT" &&
