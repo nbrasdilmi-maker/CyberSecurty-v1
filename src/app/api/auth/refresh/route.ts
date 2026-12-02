@@ -20,7 +20,7 @@ export const POST = withErrorHandler(async function POST(request: NextRequest) {
   }
 
   const cookieStore = await cookies();
-  const refreshToken = cookieStore.get("refreshToken")?.value;
+  const refreshToken = cookieStore.get("__Secure-refreshToken")?.value;
   if (!refreshToken) {
     return NextResponse.json(
       { success: false, message: "لا توجد جلسة نشطة" },

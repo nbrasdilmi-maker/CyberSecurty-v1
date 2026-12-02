@@ -13,7 +13,7 @@ export const PUT = withErrorHandler(async function PUT(
   { params }: { params: { id: string } },
 ) {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
   if (!accessToken) throw new UnauthorizedError();
 
   const { payload } = await jwtVerify(accessToken, ACCESS_SECRET);
@@ -45,7 +45,7 @@ export const DELETE = withErrorHandler(async function DELETE(
   { params }: { params: { id: string } },
 ) {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
   if (!accessToken) throw new UnauthorizedError();
 
   const { payload } = await jwtVerify(accessToken, ACCESS_SECRET);

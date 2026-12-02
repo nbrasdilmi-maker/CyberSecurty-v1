@@ -41,6 +41,7 @@ const publicPaths = [
   "/api/diag/redis",
   "/api/diag/prisma",
   "/api/admin/bot-control/assistance-request",
+  "/api/keep-alive",
 ];
 
 const csrfExemptPaths = [
@@ -66,6 +67,7 @@ const csrfExemptPaths = [
   "/api/push/unsubscribe",
   "/api/user/ping",
   "/api/admin/bot-control/assistance-request",
+  "/api/keep-alive",
 ];
 
 const adminPaths = ["/admin"];
@@ -89,16 +91,19 @@ function isPublicPath(pathname: string): boolean {
 
 function clearCookiesAndRedirect() {
   const redirectRes = NextResponse.redirect(new URL("/login", APP_URL));
-  redirectRes.cookies.set("accessToken", "", {
+  redirectRes.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+  redirectRes.headers.set("Pragma", "no-cache");
+  redirectRes.headers.set("Expires", "0");
+  redirectRes.cookies.set("__Host-accessToken", "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     maxAge: 0,
     path: "/",
   });
-  redirectRes.cookies.set("refreshToken", "", {
+  redirectRes.cookies.set("__Secure-refreshToken", "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     maxAge: 0,
     path: "/",
@@ -124,6 +129,11 @@ export async function middleware(request: NextRequest) {
   }
 
   const response = NextResponse.next();
+
+  // منع تخزين الصفحات المحمية في ذاكرة المتصفح (BFCache) — يمنع ثغرة زر الرجوع
+  response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+  response.headers.set("Pragma", "no-cache");
+  response.headers.set("Expires", "0");
 
   // Correlation ID للتتبع
   const correlationBytes = new Uint8Array(16);
@@ -188,7 +198,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // التحقق من وجود accessToken
-  const accessToken = request.cookies.get("accessToken")?.value;
+  const accessToken = request.cookies.get("__Host-accessToken")?.value;
 
   if (!accessToken) {
     // لا يوجد accessToken — توجيه إلى تسجيل الدخول مباشرة

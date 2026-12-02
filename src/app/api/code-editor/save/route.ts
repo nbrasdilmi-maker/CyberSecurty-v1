@@ -3,7 +3,7 @@ import { verifyAccessToken } from "@/lib/auth";
 import { withErrorHandler, UnauthorizedError, ValidationError } from "@/lib/errors";
 
 export const POST = withErrorHandler(async function POST(request: NextRequest) {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) throw new UnauthorizedError();
 
   const payload = await verifyAccessToken(token);

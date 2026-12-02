@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
 import { prisma } from "@/lib/prisma";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 // ==================== GET: جلب المحتوى ====================
 export const GET = withErrorHandler(async function GET(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -82,7 +82,7 @@ export const GET = withErrorHandler(async function GET(request: NextRequest) {
 // ==================== PATCH: تعديل محتوى ====================
 export const PATCH = withErrorHandler(async function PATCH(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -150,7 +150,7 @@ export const PATCH = withErrorHandler(async function PATCH(request: NextRequest)
 // ==================== DELETE: حذف محتوى (Soft Delete) ====================
 export const DELETE = withErrorHandler(async function DELETE(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json(
         { success: false, message: "غير مصرح" },

@@ -5,7 +5,7 @@ import { withErrorHandler } from "@/lib/errors";
 import { addPrivateCacheHeaders } from "@/lib/cacheHeaders";
 
 export const GET = withErrorHandler(async (request: NextRequest) => {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) {
     return NextResponse.json(
       { success: false, error: "غير مصرح" },

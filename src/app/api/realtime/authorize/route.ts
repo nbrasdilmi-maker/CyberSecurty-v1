@@ -13,7 +13,7 @@ export const POST = withErrorHandler(async function POST(request: NextRequest) {
   // Presence channel — return global presence channel name
   if (channelType === "presence") {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) throw new UnauthorizedError();
     await jwtVerify(accessToken, ACCESS_SECRET);
     return NextResponse.json({
@@ -24,7 +24,7 @@ export const POST = withErrorHandler(async function POST(request: NextRequest) {
 
   // Validate authentication for all channels
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
   if (!accessToken) {
     throw new UnauthorizedError();
   }

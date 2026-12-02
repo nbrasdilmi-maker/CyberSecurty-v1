@@ -12,7 +12,7 @@ const IMAGEKIT_KEY = Buffer.from(
 
 export const GET = withErrorHandler(async function GET(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken)
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -57,7 +57,7 @@ export const GET = withErrorHandler(async function GET(request: NextRequest) {
 
 export const DELETE = withErrorHandler(async function DELETE(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken)
       return NextResponse.json(
         { success: false, message: "غير مصرح" },

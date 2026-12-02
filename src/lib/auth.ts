@@ -376,17 +376,17 @@ export async function setAuthCookies(
 ): Promise<void> {
   const cookieStore = await cookies();
 
-  cookieStore.set("accessToken", accessToken, {
+  cookieStore.set("__Host-accessToken", accessToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     maxAge: 15 * 60,
     path: "/",
   });
 
-  cookieStore.set("refreshToken", refreshToken, {
+  cookieStore.set("__Secure-refreshToken", refreshToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     maxAge: 7 * 24 * 60 * 60,
     path: "/",
@@ -432,17 +432,17 @@ export async function getEffectiveRole(userId: string): Promise<{
 export async function clearAuthCookies(): Promise<void> {
   const cookieStore = await cookies();
 
-  cookieStore.set("accessToken", "", {
+  cookieStore.set("__Host-accessToken", "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     maxAge: 0,
     path: "/",
   });
 
-  cookieStore.set("refreshToken", "", {
+  cookieStore.set("__Secure-refreshToken", "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     maxAge: 0,
     path: "/",

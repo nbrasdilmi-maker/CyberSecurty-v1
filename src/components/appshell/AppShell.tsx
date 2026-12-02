@@ -29,6 +29,18 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     }
   }, [isAuthenticated]);
 
+  // منع ثغرة زر الرجوع: عند استعادة الصفحة من BFCache بعد تسجيل الخروج،
+  // نجبر المتصفح على التحقق من الجلسة مع الخادم بدلاً من عرض الصفحة المخزنة.
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted && pathname !== "/" && pathname !== "/login") {
+        window.location.reload();
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, [pathname]);
+
   if (pathname === "/" || pathname === "/login") {
     return <>{children}</>;
   }

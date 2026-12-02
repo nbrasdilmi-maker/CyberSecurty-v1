@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { verifyAccessToken } from "@/lib/auth";
 import { SecurityService } from "@/services/security/SecurityService";
 import { withErrorHandler, UnauthorizedError } from "@/lib/errors";
@@ -12,7 +12,7 @@ const ratelimit = new Ratelimit({
 });
 
 export const GET = withErrorHandler(async (request: NextRequest) => {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) throw new UnauthorizedError();
 
   const payload = await verifyAccessToken(token);
@@ -42,7 +42,7 @@ export const GET = withErrorHandler(async (request: NextRequest) => {
 });
 
 export const POST = withErrorHandler(async (request: NextRequest) => {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) throw new UnauthorizedError();
 
   const payload = await verifyAccessToken(token);

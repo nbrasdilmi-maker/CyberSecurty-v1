@@ -11,7 +11,7 @@ const levelLabels: Record<string, string> = {
 };
 
 export const GET = withErrorHandler(async (request: NextRequest) => {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) {
     return NextResponse.json(
       { success: false, error: "غير مصرح" },
@@ -33,7 +33,7 @@ export const GET = withErrorHandler(async (request: NextRequest) => {
 });
 
 export const POST = withErrorHandler(async (request: NextRequest) => {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) {
     return NextResponse.json(
       { success: false, error: "غير مصرح" },

@@ -8,7 +8,7 @@ const ACCESS_SECRET = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET!);
 
 export const GET = withErrorHandler(async function GET() {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
 
   if (!accessToken) throw new UnauthorizedError();
 

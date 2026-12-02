@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 const GET = withErrorHandler(async function GET(request: NextRequest) {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
   if (!accessToken) {
     return NextResponse.json({ success: false, message: "غير مصرح" }, { status: 401 });
   }
@@ -78,7 +78,7 @@ const GET = withErrorHandler(async function GET(request: NextRequest) {
 
 const PATCH = withErrorHandler(async function PATCH(request: NextRequest) {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
   if (!accessToken) {
     return NextResponse.json({ success: false, message: "غير مصرح" }, { status: 401 });
   }
@@ -96,7 +96,7 @@ const PATCH = withErrorHandler(async function PATCH(request: NextRequest) {
 
 const DELETE = withErrorHandler(async function DELETE(request: NextRequest) {
   const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
+  const accessToken = cookieStore.get("__Host-accessToken")?.value;
   if (!accessToken) {
     return NextResponse.json({ success: false, message: "غير مصرح" }, { status: 401 });
   }

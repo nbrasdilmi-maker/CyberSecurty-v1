@@ -1,10 +1,10 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { verifyAccessToken } from "@/lib/auth";
 import { SemesterService } from "@/services/academic/SemesterService";
 import { withErrorHandler } from "@/lib/errors";
 
 export const POST = withErrorHandler(async (request: NextRequest) => {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) {
     return NextResponse.json(
       { success: false, error: "غير مصرح" },

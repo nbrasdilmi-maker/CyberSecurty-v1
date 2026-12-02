@@ -14,7 +14,7 @@ const ACCESS_SECRET = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET!);
 
 export const POST = withErrorHandler(async function POST(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json(
         { success: false, message: "غير مصرح" },

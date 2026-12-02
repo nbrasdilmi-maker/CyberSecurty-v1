@@ -6,7 +6,7 @@ const ACCESS_SECRET = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET!);
 
 export async function POST(request: NextRequest) {
   try {
-    const accessToken = request.cookies.get("accessToken")?.value;
+    const accessToken = request.cookies.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json({ valid: false, reason: "NO_TOKEN", hardLogout: true });
     }

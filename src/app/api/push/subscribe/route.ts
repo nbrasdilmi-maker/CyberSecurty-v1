@@ -16,7 +16,7 @@ export async function GET() {
 
 export const POST = withErrorHandler(async function POST(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -53,7 +53,7 @@ export const POST = withErrorHandler(async function POST(request: NextRequest) {
 
 export const DELETE = withErrorHandler(async function DELETE(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken) {
       return NextResponse.json(
         { success: false, message: "غير مصرح" },

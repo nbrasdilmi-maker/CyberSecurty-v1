@@ -249,7 +249,6 @@ export function HeroSection() {
         justifyContent: "center",
         position: "relative",
         overflow: "hidden",
-        background: COLORS.darker,
       }}
     >
       <div className="absolute inset-0 quantum-grid z-0" />

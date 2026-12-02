@@ -4,7 +4,7 @@ import { withErrorHandler, UnauthorizedError, ValidationError } from "@/lib/erro
 import { CodeEditorService } from "@/services/academic/CodeEditorService";
 
 export const DELETE = withErrorHandler(async function DELETE(request: NextRequest) {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) throw new UnauthorizedError();
 
   const payload = await verifyAccessToken(token);

@@ -1,10 +1,10 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { verifyAccessToken } from "@/lib/auth";
 import { withErrorHandler, UnauthorizedError } from "@/lib/errors";
 import { CodeEditorService } from "@/services/academic/CodeEditorService";
 
 export const POST = withErrorHandler(async function POST(request: NextRequest) {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) throw new UnauthorizedError();
 
   const payload = await verifyAccessToken(token);
@@ -36,7 +36,7 @@ export const POST = withErrorHandler(async function POST(request: NextRequest) {
 });
 
 export const PUT = withErrorHandler(async function PUT(request: NextRequest) {
-  const token = request.cookies.get("accessToken")?.value;
+  const token = request.cookies.get("__Host-accessToken")?.value;
   if (!token) throw new UnauthorizedError();
 
   const payload = await verifyAccessToken(token);

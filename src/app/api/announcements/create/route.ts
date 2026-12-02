@@ -12,7 +12,7 @@ const ACCESS_SECRET = new TextEncoder().encode(process.env.JWT_ACCESS_SECRET!);
 // ==================== POST: نشر تعميم ====================
 export const POST = withErrorHandler(async function POST(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken)
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -130,7 +130,7 @@ export const POST = withErrorHandler(async function POST(request: NextRequest) {
 // ==================== GET: جلب التعميمات ====================
 export const GET = withErrorHandler(async function GET(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken)
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -194,7 +194,7 @@ export const GET = withErrorHandler(async function GET(request: NextRequest) {
 // ==================== PATCH: تعديل تعميم ====================
 export const PATCH = withErrorHandler(async function PATCH(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken)
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
@@ -238,7 +238,7 @@ export const PATCH = withErrorHandler(async function PATCH(request: NextRequest)
 // ==================== DELETE: حذف تعميم ====================
 export const DELETE = withErrorHandler(async function DELETE(request: NextRequest) {
     const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
+    const accessToken = cookieStore.get("__Host-accessToken")?.value;
     if (!accessToken)
       return NextResponse.json(
         { success: false, message: "غير مصرح" },
