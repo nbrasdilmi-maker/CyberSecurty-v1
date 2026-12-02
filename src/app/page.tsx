@@ -397,25 +397,12 @@ export default function HomePage() {
           >
             <span
               style={{
-                background: "linear-gradient(90deg, #00e5ff, #7c3aed)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                fontWeight: 700,
-                fontSize: "clamp(0.6rem, 1vw, 0.75rem)",
-              }}
-            >
-              فريق "طليعة الأمن السيبراني" | Cyber Vanguard
-            </span>
-            <span style={{ color: "rgba(255,255,255,0.12)" }}>·</span>
-            <span
-              style={{
                 color: "rgba(255,255,255,0.25)",
                 fontSize: "clamp(0.5rem, 0.9vw, 0.65rem)",
                 fontWeight: 500,
               }}
             >
-              محمد إبراهيم الديلمي · أحمد الهيدمة · عبدالجليل الجبلي · أسامة
-              شرهان · قناف العجيبي
+              محمد إبراهيم الديلمي
             </span>
           </div>
         </footer>

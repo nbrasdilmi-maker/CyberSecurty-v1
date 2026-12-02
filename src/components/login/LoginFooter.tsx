@@ -9,10 +9,6 @@ interface LoginFooterProps {
 
 const teamMembers = [
   { name: "محمد إبراهيم الديلمي", color: "#00e5ff" },
-  { name: "أحمد الهيدمة", color: "#7c3aed" },
-  { name: "عبدالجليل الجبلي", color: "#10b981" },
-  { name: "أسامة شرهان", color: "#f59e0b" },
-  { name: "قناف العجيبي", color: "#ef4444" },
 ] as const;
 
 export default function LoginFooter({ showTeam, onToggleTeam }: LoginFooterProps) {
@@ -60,7 +56,7 @@ export default function LoginFooter({ showTeam, onToggleTeam }: LoginFooterProps
             e.currentTarget.style.color = "rgba(255,255,255,0.3)";
           }}
         >
-          {showTeam ? "▲" : "▼"} فريق "طليعة الأمن السيبراني" | Cyber Vanguard
+          {showTeam ? "▲" : "▼"} محمد إبراهيم الديلمي
         </span>
 
         <AnimatePresence>

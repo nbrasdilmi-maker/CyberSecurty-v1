@@ -14,7 +14,6 @@ import {
   MessageCircle,
   Clipboard,
   Rocket,
-  Zap,
 } from "lucide-react";
 
 // ===================== CONSTANTS =====================
@@ -894,26 +893,6 @@ const TEAM = [
     bio: "قائد فريق الأمن السيبراني — جامعة ذمار",
     color: COLORS.cyan,
   },
-  {
-    name: "أحمد الهيدمة",
-    bio: "طالب في الأمن السيبراني — المستوى الثاني",
-    color: COLORS.purple,
-  },
-  {
-    name: "عبدالجليل الجبلي",
-    bio: "طالب في الأمن السيبراني — المستوى الثاني",
-    color: COLORS.green,
-  },
-  {
-    name: "أسامة شرهان",
-    bio: "طالب في الأمن السيبراني — المستوى الثاني",
-    color: COLORS.green,
-  },
-  {
-    name: "قناف العجيبي",
-    bio: "طالب في الأمن السيبراني — المستوى الثاني",
-    color: COLORS.cyan,
-  },
 ];
 
 export function TeamSection() {
@@ -927,56 +906,6 @@ export function TeamSection() {
           textAlign: "center",
         }}
       >
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            background: "rgba(0, 229, 255, 0.08)",
-            border: "1px solid rgba(0, 229, 255, 0.25)",
-            borderRadius: "100px",
-            padding: "8px 24px",
-            marginBottom: 20,
-            boxShadow:
-              "0 0 30px rgba(0, 229, 255, 0.15), 0 0 60px rgba(124, 58, 237, 0.08), inset 0 0 20px rgba(0, 229, 255, 0.05)",
-          }}
-        >
-          <span
-            style={{
-              fontSize: "1.1rem",
-              filter: "drop-shadow(0 0 8px rgba(0,229,255,0.5))",
-            }}
-          >
-            <Zap size={24} color="#00e5ff" />
-          </span>
-          <span
-            style={{
-              background: "linear-gradient(90deg, #00e5ff, #a78bfa, #7c3aed)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontWeight: 800,
-              fontSize: "clamp(0.7rem, 1.3vw, 0.9rem)",
-              letterSpacing: "0.3px",
-              textShadow: "0 0 40px rgba(0, 229, 255, 0.3)",
-            }}
-          >
-            تطوير فريق طليعة الأمن السيبراني
-          </span>
-          <span
-            style={{
-              color: "#8b9dc3",
-              fontSize: "clamp(0.5rem, 0.8vw, 0.65rem)",
-              fontFamily: "'Orbitron', sans-serif",
-              letterSpacing: "1.5px",
-              textShadow:
-                "0 0 20px rgba(0, 229, 255, 0.4), 0 0 40px rgba(124, 58, 237, 0.2)",
-              fontWeight: 600,
-            }}
-          >
-            CYBER VANGUARD
-          </span>
-        </div>
-
         <h2
           style={{
             fontSize: "clamp(1.3rem, 3vw, 1.8rem)",
